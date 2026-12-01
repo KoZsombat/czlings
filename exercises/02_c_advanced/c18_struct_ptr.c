@@ -24,9 +24,9 @@ typedef struct {
 
 void boost(Player *p, int amount)
 {
-    Player local = *p;
-    local.score += amount;
-    local.plays += 1;
+    Player *local = p;
+    local->score += amount;
+    local->plays += 1;
 }
 
 const Player *best(const Player *players, size_t n)
@@ -34,7 +34,16 @@ const Player *best(const Player *players, size_t n)
     if (n == 0) {
         return NULL;
     }
-    return &players[0];
+    int hightest = 0;
+    for (size_t i = 0; i < n; i++)
+    {
+        if (players[i].score > players[hightest].score) {
+            hightest = i;
+        }
+    }
+
+    return &players[hightest];
+    
 }
 
 void rename_player(Player *p, const char *name)
@@ -62,5 +71,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

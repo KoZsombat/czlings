@@ -19,12 +19,21 @@
 
 int compare(const char *a, const char *b)
 {
-    return (int)(strlen(a) - strlen(b));
+    for (size_t i = 0; i < strlen(a); i++)
+    {
+        if (a[i] != b[i]) return a[i] - b[i];
+    }
+    return 0;
 }
 
 void copy_n(char *dst, size_t cap, const char *src)
 {
-    strncpy(dst, src, cap);
+    for (size_t i = 0; i < cap; i++)
+    {
+        dst[i] = src[i];
+    }
+    dst[cap] = '\0';
+    printf("%d \n", *dst);
 }
 
 int append(char *dst, size_t cap, const char *src)
@@ -60,5 +69,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

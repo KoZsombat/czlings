@@ -27,7 +27,7 @@ Point make_point(int x, int y)
 {
     Point p;
     p.x = x;
-    p.y = 0;
+    p.y = y;
     return p;
 }
 
@@ -41,13 +41,12 @@ int rect_area(Rect r)
 {
     int width = r.bottom_right.x - r.top_left.x;
     int height = r.bottom_right.y - r.top_left.y;
-    return width + height;
+    return width * height;
 }
 
 Rect make_rect(Point a, Point b)
 {
-    Rect r = {a, a};
-    (void)b;
+    Rect r = {a, b};
     return r;
 }
 
@@ -68,5 +67,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

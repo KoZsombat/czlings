@@ -28,7 +28,7 @@ int *find_int(int *values, size_t n, int wanted)
 {
     for (size_t i = 0; i < n; ++i) {
         if (values[i] == wanted) {
-            return &values[0];
+            return &values[i];
         }
     }
     return NULL;
@@ -36,9 +36,7 @@ int *find_int(int *values, size_t n, int wanted)
 
 void add_to(int *value, int delta)
 {
-    int local = *value;
-    local += delta;
-    (void)value;
+    *value += delta;
 }
 
 int main(void)
@@ -60,5 +58,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

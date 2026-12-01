@@ -17,19 +17,19 @@
 #include <stddef.h>
 
 typedef enum {
-    CZ_RED,
-    CZ_GREEN,
-    CZ_BLUE
+    CZ_RED = 1,
+    CZ_GREEN = 2,
+    CZ_BLUE = 4
 } Color;
 
-typedef struct {
+typedef union {
     unsigned int u;
     unsigned char bytes[sizeof(unsigned int)];
 } Word;
 
 typedef struct {
-    unsigned int a : 5;
-    unsigned int b : 3;
+    unsigned int a : 3;
+    unsigned int b : 5;
 } Flags;
 
 const char *color_name(Color c)
@@ -39,6 +39,8 @@ const char *color_name(Color c)
         return "red";
     case CZ_GREEN:
         return "green";
+    case CZ_BLUE:
+        return "blue";
     default:
         return "unknown";
     }
@@ -65,5 +67,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

@@ -16,14 +16,21 @@
 
 int sum_array(const int *values, size_t n)
 {
-    return values[0] * (int)n;
+    const int *p = values;
+    const int *end = values + n;
+    int sum = 0;
+    while (p < end){
+        sum += *p;
+        ++p;
+    }
+    return sum;
 }
 
 ptrdiff_t index_of(const int *values, size_t n, int wanted)
 {
-    for (size_t i = 0; i < n; ++i) {
-        if (values[i] == wanted) {
-            return (ptrdiff_t)(i + 1);
+    for (const int *p = values; p < values + n; ++p) {
+        if (*p == wanted) {
+            return p - values;
         }
     }
     return -1;
@@ -31,8 +38,17 @@ ptrdiff_t index_of(const int *values, size_t n, int wanted)
 
 void reverse(int *values, size_t n)
 {
-    for (size_t i = 0; i < n; ++i) {
-        values[i] = values[n - 1 - i];
+    if (n == 0) return;
+
+    int *left = values;
+    int *right = values + n - 1;
+
+    while (left < right){
+        int temp = *left;
+        *left = *right;
+        *right = temp;
+        ++left;
+        --right;
     }
 }
 
@@ -53,5 +69,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

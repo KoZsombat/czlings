@@ -29,7 +29,7 @@ int sum(const int *values, size_t n)
     return total;
 }
 
-void set_first(const int *values, int value)
+void set_first(int *const values, int value)
 {
     values[0] = value;
 }
@@ -64,5 +64,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

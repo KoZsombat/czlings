@@ -30,7 +30,7 @@ void vec_init(IntVec *v)
 int vec_push(IntVec *v, int value)
 {
     if (v->len == v->cap) {
-        size_t next = v->cap == 0 ? 4 : v->cap * 2;
+        size_t next = v->cap ? v->cap * 2 : 4;
         int *grown = realloc(v->data, next * sizeof *grown);
         if (grown == NULL) {
             return -1;
@@ -39,7 +39,7 @@ int vec_push(IntVec *v, int value)
         v->cap = next;
     }
 
-    v->data[v->len] = value;
+    v->data[v->len++] = value;
     return 0;
 }
 
@@ -71,5 +71,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE
