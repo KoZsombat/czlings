@@ -22,7 +22,7 @@ typedef struct {
 
 int write_records(FILE *f, const Record *records, size_t n)
 {
-    size_t written = fwrite(records, sizeof *records, n > 0 ? n - 1 : 0, f);
+    size_t written = fwrite(records, sizeof *records, n > 0 ? n : 0, f);
     return written == n ? 0 : -1;
 }
 
@@ -36,7 +36,7 @@ size_t count_records(FILE *f)
     if (bytes < 0) {
         return 0;
     }
-    return (size_t)bytes / sizeof(int);
+    return (size_t)bytes / sizeof(Record);
 }
 
 int read_last(FILE *f, Record *out)
@@ -66,5 +66,3 @@ int main(void)
     fclose(f);
     return cztest_summary();
 }
-
-// I AM NOT DONE

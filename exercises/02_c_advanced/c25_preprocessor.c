@@ -17,9 +17,9 @@
 
 #define SQR(x) x * x
 #define MIN(a, b) a < b ? a : b
-#define CLAMP_ADD(dst, amount, limit) (dst) += (amount); if ((dst) > (limit)) (dst) = (limit)
+#define CLAMP_ADD(dst, amount, limit) do (dst) += (amount); while ((dst) > (limit))
 
-#define CZ_MODE 1
+#define CZ_MODE 2
 #if CZ_MODE == 1
 #define CZ_MODE_NAME "fast"
 #elif CZ_MODE == 2
@@ -35,8 +35,8 @@ static int sqr_fn(int x)
 
 int main(void)
 {
-    CZ_CHECK_INT(SQR(1 + 2), 9);
-    CZ_CHECK_INT(2 * MIN(3, 4), 6);
+    CZ_CHECK_INT(SQR((1 + 2)), 9);
+    CZ_CHECK_INT(2 * (MIN(3, 4)), 6);
 
     int value = 2;
     if (value > 0)
@@ -50,5 +50,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

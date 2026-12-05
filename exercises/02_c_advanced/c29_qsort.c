@@ -19,7 +19,7 @@ int cmp_int_asc(const void *a, const void *b)
 {
     const int *left = (const int *)a;
     const int *right = (const int *)b;
-    return (*right > *left) - (*right < *left);
+    return (*right < *left) - (*right > *left);
 }
 
 int cmp_int_desc(const void *a, const void *b)
@@ -31,9 +31,9 @@ int cmp_int_desc(const void *a, const void *b)
 
 int cmp_str(const void *a, const void *b)
 {
-    (void)a;
-    (void)b;
-    return 0;
+    const char *const *left = a;
+    const char *const *right = b;
+    return strcmp(*left, *right);
 }
 
 int main(void)
@@ -60,5 +60,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

@@ -19,7 +19,8 @@ static int file_counter = 0;
 
 int bump(void)
 {
-    int calls = 0;
+    static int calls = 0;
+    ++file_counter;
     ++calls;
     return calls;
 }
@@ -41,8 +42,8 @@ int shadow(int x)
     int y = x + 1;
     {
         int y = 100;
-        return y;
     }
+    return y;
 }
 
 int main(void)
@@ -57,5 +58,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

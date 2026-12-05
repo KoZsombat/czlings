@@ -17,7 +17,13 @@
 
 int count_flag(int argc, char **argv, const char *flag)
 {
-    return argc > 0 ? argc - 1 : 0;
+    int count = 0;
+    if (argv == NULL) return count;
+    for (int i = 0; i < argc; i++)
+    {
+        if (strcmp(argv[i], flag) == 0) count++;
+    }
+    return count;
 }
 
 int main(int argc, char **argv)
@@ -38,5 +44,3 @@ int main(int argc, char **argv)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

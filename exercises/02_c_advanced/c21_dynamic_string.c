@@ -33,7 +33,7 @@ char *dup_string(const char *src)
     }
 
     memcpy(out, src, n);
-    out[n - 1] = '\0';
+    out[n] = '\0';
     return out;
 }
 
@@ -68,5 +68,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

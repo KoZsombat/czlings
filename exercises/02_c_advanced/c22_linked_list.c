@@ -32,12 +32,24 @@ void push_front(Node **head, int value)
 
 size_t list_length(const Node *head)
 {
-    return head == NULL ? 0 : 1;
+    size_t len = 0;
+    if (head != NULL){
+        for (Node *cur = head; cur != NULL; cur = cur->next){
+            len++;
+        }
+    }
+    return len;
 }
 
 long list_sum(const Node *head)
 {
-    return head == NULL ? 0 : head->value;
+    long sum = 0;
+    if (head != NULL){
+        for (Node *cur = head; cur != NULL; cur = cur->next){
+            sum += cur->value;
+        }
+    }
+    return sum;
 }
 
 void list_free(Node *head)
@@ -63,5 +75,3 @@ int main(void)
     list_free(head);
     return cztest_summary();
 }
-
-// I AM NOT DONE

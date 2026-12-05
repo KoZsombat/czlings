@@ -16,12 +16,12 @@
 
 unsigned set_bit(unsigned v, unsigned n)
 {
-    return v + (1u << n);
+    return v | (1u << n);
 }
 
 unsigned clear_bit(unsigned v, unsigned n)
 {
-    return v ^ (1u << n);
+    return v & ~(1u << n);
 }
 
 unsigned toggle_bit(unsigned v, unsigned n)
@@ -46,12 +46,15 @@ unsigned popcount(unsigned v)
 
 int is_power_of_two(unsigned v)
 {
+    if (v == 0) return 0;
     return (v & (v - 1u)) == 0;
 }
 
 unsigned swap_nibbles(unsigned v)
 {
-    return (v >> 8) | (v << 8);
+    return (v & ~0xFFu) |
+       ((v & 0x0Fu) << 4) |
+       ((v & 0xF0u) >> 4);
 }
 
 int main(void)
@@ -68,5 +71,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

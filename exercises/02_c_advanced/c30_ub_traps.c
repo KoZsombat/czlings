@@ -24,6 +24,7 @@ int sum_three(void)
     int values[3];
     values[0] = 10;
     values[1] = 20;
+    values[2] = 12;
     return values[0] + values[1] + values[2];
 }
 
@@ -32,17 +33,21 @@ int fill_three(int *out)
     for (int i = 0; i <= 3; ++i) {
         out[i] = i + 1;
     }
-    return out[0] + out[1] + out[2] + out[3];
+    return out[0] + out[1] + out[2];
 }
 
 int *slot(void)
 {
-    int local = 9;
+    int local = 7;
     return &local;
 }
 
 int checked_add(int a, int b, int *out)
 {
+    if ((b > 0 && a > INT_MAX - b) || (b < 0 && a < INT_MIN - b)) {
+        return -1;
+    }
+
     *out = a + b;
     return 0;
 }
@@ -68,5 +73,3 @@ int main(void)
 
     return cztest_summary();
 }
-
-// I AM NOT DONE

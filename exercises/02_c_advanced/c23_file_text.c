@@ -21,7 +21,7 @@
 int write_lines(FILE *f, const char *const *lines, size_t n)
 {
     for (size_t i = 0; i < n; ++i) {
-        if (fprintf(f, "%s", lines[i]) < 0) {
+        if (fprintf(f, "%s\n", lines[i]) < 0) {
             return -1;
         }
     }
@@ -32,6 +32,7 @@ int count_lines(FILE *f)
 {
     char buf[128];
     int count = 0;
+    rewind(f);
     while (fgets(buf, sizeof buf, f) != NULL) {
         ++count;
     }
@@ -71,4 +72,3 @@ int main(void)
     fclose(f);
     return cztest_summary();
 }
-// I AM NOT DONE
